@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d6b54">
+  <meta name="description" content="JelantahKu - Dashboard pengumpulan minyak jelantah UMKM.">
+  <title>JelantahKu | Dashboard Mitra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="JelantahKu beranda">
+        <span class="brand-mark">J</span>
+        <span>
+          <strong>JelantahKu</strong>
+          <small>Partner platform</small>
+        </span>
+      </a>
+
+      <div class="sidebar-label">MENU UTAMA</div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+        <a class="nav-link" href="#monitoring"><span class="nav-icon">◉</span> Monitoring Wadah</a>
+        <a class="nav-link" href="#penjemputan"><span class="nav-icon">↗</span> Penjemputan</a>
+        <a class="nav-link" href="#transaksi"><span class="nav-icon">▤</span> Riwayat Transaksi</a>
+        <a class="nav-link" href="#laporan"><span class="nav-icon">▥</span> Laporan Dampak</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <strong>Butuh bantuan?</strong>
+          <p>Hubungi tim JelantahKu untuk bantuan penggunaan aplikasi.</p>
+          <a href="mailto:halo@jelantahku.id">Hubungi kami <span>↗</span></a>
+        </div>
+        <div class="sidebar-foot">© 2026 JelantahKu<br><span>Prototype aplikasi mitra</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Dashboard</strong></div>
+        <div class="topbar-right">
+          <span class="demo-pill"><span class="live-dot"></span> Mode demo</span>
+          <div class="avatar">WB</div>
+          <div class="profile-name"><strong>Warung Berkah</strong><small>Mitra UMKM</small></div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="welcome-row">
+          <div>
+            <div class="eyebrow">DASHBOARD MITRA</div>
+            <h1>Selamat datang, Warung Berkah! <span class="wave">✦</span></h1>
+            <p>Pantau minyak jelantah, atur penjemputan, dan lihat kontribusi usaha Anda.</p>
+          </div>
+          <button class="btn btn-primary" id="openPickupTop"><span>＋</span> Jadwalkan Penjemputan</button>
+        </section>
+
+        <section class="stats-grid" aria-label="Ringkasan aktivitas">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon green">◉</span><span class="stat-caption">VOLUME TERKUMPUL</span></div>
+            <div class="stat-value"><span id="volumeValue">28</span><small>liter</small></div>
+            <div class="stat-foot"><span class="mini-dot green-dot"></span> Terpantau dari wadah demo</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon blue">◫</span><span class="stat-caption">ESTIMASI PENDAPATAN</span></div>
+            <div class="stat-value compact" id="incomeValue">Rp168.000</div>
+            <div class="stat-foot">Berdasarkan harga Rp6.000/liter</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon orange">↗</span><span class="stat-caption">STATUS WADAH</span></div>
+            <div class="stat-value status-value" id="containerStatus">70% <span class="status-chip">Terisi</span></div>
+            <div class="stat-foot">Kapasitas wadah 40 liter</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon purple">♧</span><span class="stat-caption">POTENSI BIODIESEL</span></div>
+            <div class="stat-value"><span id="biodieselValue">5,6</span><small>liter</small></div>
+            <div class="stat-foot">Estimasi rasio 5:1</div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel sensor-panel" id="monitoring">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">INTERNET OF THINGS</div>
+                <h2>Monitoring wadah pintar</h2>
+                <p>Pemantauan kondisi penampung minyak jelantah.</p>
+              </div>
+              <span class="device-status"><span class="live-dot"></span> Perangkat simulasi</span>
+            </div>
+
+            <div class="sensor-body">
+              <div class="tank-area">
+                <div class="tank-label">WADAH JELANTAHKU <span>JK-001</span></div>
+                <div class="tank">
+                  <div class="tank-neck"></div>
+                  <div class="tank-glass">
+                    <div class="tank-liquid" id="tankLiquid"><span></span></div>
+                    <div class="tank-mark mark-100">40 L</div>
+                    <div class="tank-mark mark-75">30 L</div>
+                    <div class="tank-mark mark-50">20 L</div>
+                    <div class="tank-mark mark-25">10 L</div>
+                  </div>
+                </div>
+                <div class="tank-current"><strong id="tankVolume">28 L</strong><span>Volume saat ini</span></div>
+              </div>
+
+              <div class="sensor-details">
+                <div class="sensor-item">
+                  <div class="sensor-item-head"><span>Level minyak</span><strong id="levelPercent">70%</strong></div>
+                  <div class="progress-track"><div class="progress-fill" id="levelBar" style="width:70%"></div></div>
+                  <small>Kapasitas maksimum 40 liter</small>
+                </div>
+                <div class="sensor-item">
+                  <div class="sensor-item-head"><span>Indikator kekeruhan</span><span class="quality-chip" id="qualityValue">Sedang</span></div>
+                  <div class="quality-scale"><i class="q-good"></i><i class="q-mid active"></i><i class="q-bad"></i></div>
+                  <small>Indikator simulasi, bukan hasil uji laboratorium</small>
+                </div>
+                <div class="sensor-info">
+                  <span class="info-icon">i</span>
+                  <p>Penjemputan disarankan ketika volume wadah mencapai 80% atau lebih.</p>
+                </div>
+                <button class="btn btn-outline full-width" id="simulateSensor">↻ Simulasikan pembacaan sensor</button>
+                <div class="last-update">Pembaruan terakhir: <strong id="lastUpdated">-</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel pickup-panel" id="penjemputan">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">LAYANAN JEMPUT</div>
+                <h2>Penjemputan berikutnya</h2>
+                <p>Atur pengambilan jelantah dari lokasi usaha.</p>
+              </div>
+              <span class="calendar-icon">▦</span>
+            </div>
+            <div id="nextPickup" class="next-pickup">
+              <div class="empty-calendar">▦</div>
+              <strong>Belum ada jadwal</strong>
+              <p>Jadwalkan penjemputan agar minyak jelantah Anda dapat segera dikumpulkan.</p>
+              <button class="btn btn-primary full-width" id="openPickup">＋ Buat Jadwal Penjemputan</button>
+            </div>
+            <div class="pickup-note"><span>✓</span> Penjemputan dilakukan berdasarkan rute klaster wilayah.</div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel transactions-panel" id="transaksi">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">AKTIVITAS MITRA</div>
+                <h2>Riwayat transaksi</h2>
+                <p>Catatan penjualan minyak jelantah Anda.</p>
+              </div>
+              <button class="text-button" id="exportCsv">Unduh CSV ↗</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>TANGGAL</th><th>VOLUME</th><th>HARGA/LITER</th><th>TOTAL</th><th>STATUS</th></tr>
+                </thead>
+                <tbody id="transactionRows">
+                  <tr><td>12 Nov 2026</td><td>12 L</td><td>Rp6.000</td><td class="money">Rp72.000</td><td><span class="table-status">Selesai</span></td></tr>
+                  <tr><td>28 Okt 2026</td><td>16 L</td><td>Rp6.000</td><td class="money">Rp96.000</td><td><span class="table-status">Selesai</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-foot">Data transaksi contoh untuk demonstrasi tampilan.</div>
+          </article>
+
+          <article class="panel price-panel">
+            <div class="eyebrow">HARGA TRANSPARAN</div>
+            <h2>Harga beli JelantahKu</h2>
+            <p>Harga simulasi pembelian minyak jelantah dari mitra UMKM.</p>
+            <div class="price-display"><strong>Rp6.000</strong><span>/ liter</span></div>
+            <div class="price-comparison">
+              <div><span>Asumsi harga pengepul</span><strong>Rp4.000/L</strong></div>
+              <div><span>Selisih untuk mitra</span><strong class="positive">+50%</strong></div>
+            </div>
+            <div class="price-disclaimer">Harga pada prototipe mengikuti asumsi proposal dan perlu divalidasi melalui survei lapangan.</div>
+          </article>
+        </section>
+
+        <section class="panel impact-panel" id="laporan">
+          <div class="impact-copy">
+            <div class="eyebrow">DAMPAK LINGKUNGAN</div>
+            <h2>Jelantah terkumpul, lingkungan lebih terjaga.</h2>
+            <p>Minyak jelantah yang dikelola dengan benar berpotensi menjadi bahan baku biodiesel dan mengurangi pembuangan ke saluran air.</p>
+            <div class="impact-metric"><strong id="impactVolume">28 L</strong><span>potensi jelantah terkumpul</span></div>
+          </div>
+          <div class="impact-visual">
+            <div class="impact-circle"><span>≈</span><strong id="impactBiodiesel">5,6 L</strong><small>potensi biodiesel</small></div>
+            <div class="impact-caption">Estimasi menggunakan rasio 5 liter jelantah : 1 liter biodiesel.</div>
+          </div>
+        </section>
+
+        <section class="workflow-section">
+          <div class="eyebrow">ALUR LAYANAN</div>
+          <h2>Dari dapur UMKM ke energi terbarukan</h2>
+          <div class="workflow-grid">
+            <div class="workflow-step"><span>01</span><strong>Wadah pintar</strong><p>Jelantah ditampung dan volume dipantau.</p></div>
+            <div class="workflow-step"><span>02</span><strong>Pesan jemput</strong><p>Mitra menentukan jadwal pengambilan.</p></div>
+            <div class="workflow-step"><span>03</span><strong>Timbang & catat</strong><p>Volume dan transaksi dicatat saat serah terima.</p></div>
+            <div class="workflow-step"><span>04</span><strong>Pengolahan hilir</strong><p>Jelantah disalurkan ke pembeli/pengolah.</p></div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <span>© 2026 JelantahKu · Prototipe aplikasi mitra</span>
+          <button id="resetDemo" class="reset-button">Reset data demo</button>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="pickupModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div><div class="eyebrow">FORMULIR LAYANAN</div><h2 id="modalTitle">Jadwalkan penjemputan</h2></div>
+        <button class="close-modal" id="closeModal" aria-label="Tutup">×</button>
+      </div>
+      <p class="modal-intro">Isi informasi berikut untuk membuat permintaan penjemputan minyak jelantah.</p>
+      <form id="pickupForm">
+        <label for="pickupDate">Tanggal penjemputan</label>
+        <input type="date" id="pickupDate" name="pickupDate" required>
+        <label for="pickupTime">Rentang waktu</label>
+        <select id="pickupTime" name="pickupTime" required>
+          <option value="">Pilih waktu</option>
+          <option value="08.00–10.00 WIB">08.00–10.00 WIB</option>
+          <option value="10.00–12.00 WIB">10.00–12.00 WIB</option>
+          <option value="13.00–15.00 WIB">13.00–15.00 WIB</option>
+          <option value="15.00–17.00 WIB">15.00–17.00 WIB</option>
+        </select>
+        <label for="pickupAddress">Alamat penjemputan</label>
+        <textarea id="pickupAddress" name="pickupAddress" rows="3" placeholder="Contoh: Jl. Sukolilo, Surabaya..." required></textarea>
+        <label for="pickupNote">Catatan tambahan <span>(opsional)</span></label>
+        <input type="text" id="pickupNote" name="pickupNote" placeholder="Contoh: Hubungi saat sudah tiba">
+        <div class="form-hint">Permintaan ini disimpan pada browser sebagai data demo, belum dikirim ke petugas sungguhan.</div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" id="cancelModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Kirim Permintaan</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
